@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+    <title>Movie List</title>
+<style>
+    body {
+        background: linear-gradient(135deg, #11998e, #38ef7d);
+        font-family: Arial, sans-serif;
+        text-align: center;
+        padding-top: 80px;
+    }
+    .container {
+        width: 400px;
+        margin: auto;
+        background: white;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+    }
+    h2 {
+        color: #11998e;
+    }
+    input {
+        width: 90%;
+        padding: 12px;
+        margin-bottom: 15px;
+        border: 2px solid #11998e;
+        border-radius: 8px;
+        font-size: 16px;
+    }
+
+    button {
+        padding: 10px 15px;
+        margin: 5px;
+        border: none;
+        border-radius: 8px;
+        background: #11998e;
+        color: white;
+        font-size: 14px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #087f70;
+    }
+
+    #movieBox {
+        margin-top: 20px;
+        text-align: left;
+        background: #f2f2f2;
+        padding: 15px;
+        border-radius: 10px;
+    }
+
+    #movieBox p {
+        background: white;
+        padding: 8px;
+        border-radius: 5px;
+        border-left: 4px solid #11998e;
+    }
+</style>
+</head>
+<body>
+<div class="container">
+
+    <h2>🎬 Movie List</h2>
+
+    <input type="text" id="movieInput" placeholder="Enter Movie Name">
+
+    <br>
+
+    <button onclick="showMovies()">Show Movies</button>
+    <button onclick="addMovie()">Add Movie</button>
+    <button onclick="popMovie()">Pop Movie</button>
+    <div id="movieBox"></div>
+</div>
+<script>
+
+    let movies = ["Leo", "Jailer", "Vikram"];
+
+    function showMovies() {
+
+        let output = "<h3>Movie List</h3>";
+
+        for (let i = 0; i < movies.length; i++) {
+            output += "<p>" + (i + 1) + ". " + movies[i] + "</p>";
+        }
+
+        document.getElementById("movieBox").innerHTML = output;
+    }
+    function addMovie() {
+        let input = document.getElementById("movieInput");
+        let movie = input.value.trim();
+        if (movie == "") {
+            alert("Enter Movie Name");
+            return;
+        }
+        if (!confirm("Add " + movie + " ?"))
+            return;
+        movies.push(movie);
+        alert(movie + " Added Successfully");
+        input.value = "";
+        showMovies();
+    }
+    function popMovie() {
+        if (movies.length == 0) {
+            alert("No Movies Available");
+            return;
+        }
+        let removed = movies[movies.length - 1];
+
+        if (!confirm("Remove " + removed + " ?"))
+            return;
+
+        movies.pop();
+
+        alert(removed + " Removed Successfully");
+
+        showMovies();
+    }
+</script>
+</body>
+</html>
